@@ -8,7 +8,7 @@ import { flows, neverLeaves, entity, LEGAL_UPDATED } from "@/lib/legal";
 export const metadata: Metadata = {
   title: `Privacy Policy — ${product.name}`,
   description:
-    "How Whisper Master handles your data. Transcription happens on your Mac; your audio is never uploaded. This policy lists every exception.",
+    "How Typing.sucks handles your data. Transcription happens on your Mac; your audio is never uploaded. This policy lists every exception.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -50,16 +50,19 @@ export default function PrivacyPage() {
             <h2>2. The core principle</h2>
             <p>
               {product.name} transcribes speech <strong>entirely on your device</strong>.
-              The speech-recognition model runs on your Mac&rsquo;s own processor. Your
-              audio is held in memory only for as long as it takes to transcribe, then
-              discarded. It is never written to disk, never transmitted to us, and never
-              transmitted to any third party.
+              The speech-recognition model runs on your Mac&rsquo;s own processor.
+              Dictation audio is held in memory only for as long as it takes to
+              transcribe, then discarded. Audio is written to disk only when you keep
+              it: a note you make by voice keeps its recording, and meeting notes keep
+              a recording of the call. Those recordings stay on your Mac. Audio is never
+              transmitted to us, and never transmitted to any third party.
             </p>
             <p>
-              We therefore hold <strong>no recordings of you and no transcripts of what
-              you dictate</strong>. This is an architectural fact, not a policy choice:
-              we could not hand over your dictation in response to a legal demand,
-              because we have never had it.
+              We therefore hold <strong>no recordings of you and no verbatim
+              transcripts</strong>. This is an architectural fact, not a policy choice:
+              we could not hand over a recording of you in response to a legal demand,
+              because we have never had one. The written text of your notes, meeting
+              notes included, reaches us only through notes sync, listed below.
             </p>
             <p>Specifically, the following never leave your Mac under any setting:</p>
             <ul>
