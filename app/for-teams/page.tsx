@@ -121,7 +121,7 @@ export default function ForTeamsPage() {
             {[
               {
                 what: "Your speech audio",
-                where: "Nowhere. Processed in memory on your Mac.",
+                where: "Nowhere. Processed on your Mac. Recordings you keep stay there.",
                 reg: "N/A",
                 tag: "never",
               },
@@ -163,7 +163,7 @@ export default function ForTeamsPage() {
               },
               {
                 what: "Notes & reminders sync",
-                where: "Your account — this one carries dictated text",
+                where: "Your account — carries the text of notes, meeting notes included",
                 reg: "Disabled and enforced",
                 tag: "optional",
               },
