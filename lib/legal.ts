@@ -32,7 +32,7 @@ export const entity = {
 } as const;
 
 /** Last substantive revision. Bump when the meaning changes, not on typos. */
-export const LEGAL_UPDATED = "2 August 2026";
+export const LEGAL_UPDATED = "3 December 2026";
 
 // ─── What leaves your Mac ──────────────────────────────────────────────────
 
@@ -52,7 +52,7 @@ export type Flow = {
 };
 
 /**
- * The five — and only five — things that touch the network. Audio is not on
+ * Every thing that touches the network, and nothing else. Audio is not on
  * this list and never will be; that absence is the product.
  */
 export const flows: Flow[] = [
@@ -101,6 +101,15 @@ export const flows: Flow[] = [
     onByDefault: true,
     required: false,
   },
+  {
+    what: "Notes sync",
+    where: "Our own servers at typing.sucks (Supabase database)",
+    payload:
+      "The title and written text of your notes and reminders, so they reach your other Macs. A note made by voice carries its tidied text. A meeting note carries its written summary, which can name people, decisions and action items. Recordings and verbatim transcripts are never sent.",
+    control: "On while you are signed in. Sign out to stop it.",
+    onByDefault: true,
+    required: false,
+  },
 ];
 
 /**
@@ -109,7 +118,8 @@ export const flows: Flow[] = [
  * being true, the line comes out of the file before the feature ships.
  */
 export const neverLeaves: string[] = [
-  "Your audio. It is processed in memory on your Mac and discarded. It is never written to disk, never uploaded, and we could not produce a recording of you if we were asked to.",
+  "Your audio. Dictation audio is processed in memory on your Mac and discarded. Audio is written to disk only when you keep it: a note you make by voice keeps its recording, and meeting notes keep a recording of the call. Those recordings stay on your Mac, are never uploaded, and are deleted with their note. We could not produce a recording of you if we were asked to.",
+  "Your meeting transcripts. The transcript of a meeting stays on the Mac that recorded it.",
   "Your transcribed text. What you dictate goes to your cursor and nowhere else.",
   "Your clipboard, your screen contents, or the contents of any window you dictate into.",
   "Your custom vocabulary and replacement rules. They stay in your local settings.",

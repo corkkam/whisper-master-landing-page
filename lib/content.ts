@@ -250,7 +250,6 @@ export const roadmap: RoadmapItem[] = [
     state: "next",
     bullets: [
       "iPhone as a wireless mic and dictation keyboard",
-      "Local meeting capture for calls on your Mac",
       "One searchable memory across dictations, notes, and meetings",
     ],
   },
