@@ -13,7 +13,7 @@ funnel, and dormant billing plumbing. It is **not** a waitlist page, whatever th
 git history says. Live at https://typing.sucks (Cloudflare Workers, `pnpm cf:deploy`) (`whispermaster.app` is not registered).
 
 **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind 4 (theme in `app/globals.css` `@theme`, no JS config) · Clerk ·
-Supabase · Polar · Framer Motion · Three.js · pnpm 11 · Vercel.
+Supabase · Polar · Framer Motion · Three.js · pnpm 11 · Cloudflare Workers (OpenNext, `wrangler.jsonc`).
 
 ## Run it
 
@@ -82,5 +82,5 @@ script. "It compiles" is not done.
   branch and open a PR (the `file-pr` skill).
 - **`main` is what production serves.** A route only on `dev` 404s in prod.
 - `vercel --prod` and promoting a deployment need explicit confirmation each time.
-- Read live config through the CLIs (`vercel env ls`, `supabase`, `gh`). Never
+- Read live config through the CLIs (`pnpm exec wrangler secret list`, `supabase`, `gh`). Never
   print a secret value — print the command that sets it.

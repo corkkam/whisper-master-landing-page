@@ -20,7 +20,7 @@ old README said. Stable downloads are open to everyone. The beta link on
 on purpose (§4 rule 10).
 
 **Stack:** Next.js 15 App Router · React 19 · TypeScript · Tailwind 4 (theme in `app/globals.css` `@theme`, no JS config) · Clerk ·
-Supabase · Polar · Framer Motion · Three.js · pnpm 11 · Vercel.
+Supabase · Polar · Framer Motion · Three.js · pnpm 11 · Cloudflare Workers (OpenNext, `wrangler.jsonc`).
 
 Live at **https://typing.sucks** (Cloudflare Workers, `pnpm cf:deploy`). (`whispermaster.app` is not registered; do not link it.) The Mac app it sells lives at
 `../whisper-master/`; shared product and business docs are in `../docs/`.
@@ -201,7 +201,7 @@ applied to prod on 2026-08-14. **Whether any of these have
 been run against the live project is not knowable from the repo — verify with the
 Supabase CLI, do not assume.**
 
-Read live configuration through the CLIs (`vercel env ls`, `supabase`, `gh`).
+Read live configuration through the CLIs (`pnpm exec wrangler secret list`, `supabase`, `gh`).
 Never ask the user to click through a dashboard, and never print a secret value —
 print the command that sets it.
 
@@ -219,8 +219,9 @@ music and sound effects is the bulk of `.agents/skills/`.
 
 ## 6. Branch and deploy
 
-- Branch `<feature|bug>/<COR-###>-<kebab-description>` off `dev`. Linear team
-  **Corkkam**.
+- Branch `feature/<kebab-slug>` or `fix/<kebab-slug>` off `dev`, with no ticket id
+  in the name. Link the Linear ticket (team **Corkkam**) with `Fixes COR-<n>` in
+  the PR body.
 - Never commit directly to `dev` or `main`. Push the feature branch and open a PR.
 - **`main` is what production serves.** A route that only exists on `dev` 404s in
   production.
